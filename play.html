@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>操作画面</title>
+</head>
+<body style="text-align:center">
+  <h1 id="message">操作画面</h1>
+
+  <script>
+    // URLの最後を見て、どちらのチームか調べる
+    const team = new URLSearchParams(location.search).get("team");
+
+    if (team === "red") {
+      document.getElementById("message").textContent = "赤チームです";
+    }
+    if (team === "blue") {
+      document.getElementById("message").textContent = "青チームです";
+    }
+  </script>
+</body>
+</html>
