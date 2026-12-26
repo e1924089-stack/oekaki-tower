@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>QRコード画面</title>
+</head>
+<body style="text-align:center">
+  <h2>赤チーム</h2>
+  <div id="red"></div>
+
+  <h2>青チーム</h2>
+  <div id="blue"></div>
+
+  <script type="module">
+    // QRコードを作る道具を読み込む
+    import QRCodeStyling from "https://esm.sh/qr-code-styling@1.9.2";
+
+    // play.html のURLを自動で作る
+    const playURL = new URL("play.html", location.href).href;
+
+    // 赤チームのQRコード
+    new QRCodeStyling({
+      width: 300,
+      height: 300,
+      data: playURL + "?team=red",   // QRコードに入れるURL
+      shape: "circle",               // 円形にする
+      dotsOptions: { color: "#c62828", type: "rounded" }
+    }).append(document.getElementById("red"));
+
+    // 青チームのQRコード
+    new QRCodeStyling({
+      width: 300,
+      height: 300,
+      data: playURL + "?team=blue",
+      shape: "circle",
+      dotsOptions: { color: "#1565c0", type: "rounded" }
+    }).append(document.getElementById("blue"));
+  </script>
+</body>
+</html>
